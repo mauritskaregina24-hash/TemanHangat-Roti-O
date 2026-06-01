@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form #TemanHangat</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f6f0e7;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .wrap { width: 100%; max-width: 440px; }
+  .header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; }
+  .logo-dot {
+    width: 38px; height: 38px;
+    background: #552919;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-dot svg { width: 20px; height: 20px; fill: #ffde18; }
+  .header-text .title { font-size: 15px; font-weight: 700; color: #552919; }
+  .header-text .tag { font-size: 12px; color: #ab7843; font-weight: 600; }
+
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #e8dcc8;
+    border-radius: 18px;
+    padding: 1.5rem;
+  }
+
+  .field { margin-bottom: 1.1rem; }
+  .field:last-of-type { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #552919;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+  }
+  label .opt { font-weight: 400; color: #ab7843; text-transform: none; letter-spacing: 0; font-size: 11px; }
+
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 10px 13px;
+    font-size: 14px;
+    font-family: inherit;
+    border: 1.5px solid #e8dcc8;
+    border-radius: 10px;
+    background: #fdfaf5;
+    color: #2a1508;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    appearance: none;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: #ffde18;
+    box-shadow: 0 0 0 3px rgba(255,222,24,0.2);
+    background: #fff;
+  }
+  input::placeholder, textarea::placeholder { color: #c9b89a; }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ab7843' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 11px center;
+    background-color: #fdfaf5;
+    padding-right: 36px;
+    cursor: pointer;
+  }
+
+  .upload-area {
+    border: 1.5px dashed #d4c4a8;
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    background: #fdfaf5;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .upload-area:hover { border-color: #ffde18; background: #fffbea; }
+  .upload-icon { font-size: 26px; margin-bottom: 6px; }
+  .upload-area p { font-size: 13px; color: #ab7843; }
+  .upload-area small { font-size: 11px; color: #c9b89a; display: block; margin-top: 2px; }
+
+  .char-count { text-align: right; font-size: 11px; color: #c9b89a; margin-top: 4px; }
+
+  .divider { height: 1px; background: #f0e6d4; margin: 1.1rem 0; }
+
+  .submit-btn {
+    width: 100%;
+    padding: 13px;
+    background: #ffde18;
+    color: #552919;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 1.25rem;
+    font-family: inherit;
+    transition: background 0.15s, transform 0.1s;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: #f5d200; }
+  .submit-btn:active { transform: scale(0.98); }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #ab7843;
+    margin-top: 1rem;
+    letter-spacing: 0.01em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="logo-dot">
+      <svg viewBox="0 0 24 24"><path d="M12 3C9.24 3 7 5.24 7 8c0 2.85 1.92 5.26 4.54 6.04.28.08.46.34.46.63v.83c0 .28-.22.5-.5.5H10c-.55 0-1 .45-1 1s.45 1 1 1h1.5v1c0 .55.45 1 1 1s1-.45 1-1v-1H15c.55 0 1-.45 1-1s-.45-1-1-1h-1.5v-.83c0-.29.18-.55.46-.63C16.08 13.26 18 10.85 18 8c0-2.76-2.24-5-6-5z"/></svg>
+    </div>
+    <div class="header-text">
+      <div class="title">Bagikan Ceritamu</div>
+      <div class="tag">#TemanHangat · Roti'O</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field">
+      <label>Foto <span class="opt">(opsional)</span></label>
+      <div class="upload-area" onclick="document.getElementById('foto').click()">
+        <div class="upload-icon">📷</div>
+        <p>Tap untuk unggah foto</p>
+        <small>JPG, PNG · Maks. 5MB</small>
+      </div>
+      <input type="file" id="foto" accept="image/*" style="display:none">
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="username" placeholder="Buat sesuai keinginanmu, cth: @rotilovr" maxlength="30">
+    </div>
+
+    <div class="field">
+      <label>#TemanHangat</label>
+      <textarea id="cerita" placeholder="Bagikan cerita hangat perjalananmu bersama Roti'O..." maxlength="280" oninput="document.getElementById('cc').textContent=this.value.length+'/280'"></textarea>
+      <div class="char-count" id="cc">0/280</div>
+    </div>
+
+    <div class="field">
+      <label>Roti'O Cabang</label>
+      <input type="text" id="cabang" placeholder="cth: Roti'O Ngesrep, Roti'O Simpang Lima">
+    </div>
+
+    <div class="field">
+      <label>Kota</label>
+      <select id="kota">
+        <option value="" disabled selected>Pilih kota kamu</option>
+        <option>Aceh</option><option>Ambon</option><option>Balikpapan</option>
+        <option>Banda Aceh</option><option>Bandar Lampung</option><option>Bandung</option>
+        <option>Banjarmasin</option><option>Batam</option><option>Bekasi</option>
+        <option>Bengkulu</option><option>Bogor</option><option>Bukittinggi</option>
+        <option>Cilegon</option><option>Cimahi</option><option>Cirebon</option>
+        <option>Denpasar</option><option>Depok</option><option>Dumai</option>
+        <option>Gorontalo</option><option>Jakarta</option><option>Jambi</option>
+        <option>Jayapura</option><option>Kediri</option><option>Kendari</option>
+        <option>Kupang</option><option>Lhokseumawe</option><option>Madiun</option>
+        <option>Magelang</option><option>Makassar</option><option>Malang</option>
+        <option>Manado</option><option>Manokwari</option><option>Mataram</option>
+        <option>Medan</option><option>Mojokerto</option><option>Padang</option>
+        <option>Palangkaraya</option><option>Palembang</option><option>Palu</option>
+        <option>Pekanbaru</option><option>Pontianak</option><option>Probolinggo</option>
+        <option>Samarinda</option><option>Semarang</option><option>Serang</option>
+        <option>Sorong</option><option>Surabaya</option><option>Surakarta</option>
+        <option>Tangerang</option><option>Tangerang Selatan</option><option>Tanjungpinang</option>
+        <option>Tarakan</option><option>Tasikmalaya</option><option>Ternate</option>
+        <option>Yogyakarta</option>
+      </select>
+    </div>
+
+    <button class="submit-btn">Bagikan Cerita ✦</button>
+  </div>
+  <div class="footer-note">Ceritamu bisa jadi inspirasi untuk orang lain ☕</div>
+</div>
+</body>
+</html>
